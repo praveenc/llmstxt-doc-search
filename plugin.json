@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "llmstxt-doc-search",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Search and read live documentation from llms.txt indexes (Strands, Kiro, AWS Bedrock, Bedrock AgentCore, Well-Architected, MCP) and add your own doc sites at runtime.",
   "author": {
     "name": "Praveen Chamarthi",

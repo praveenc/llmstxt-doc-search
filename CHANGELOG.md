@@ -4,6 +4,31 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-11-29
+
+### Added
+
+- `add_doc_source` and `remove_doc_source` ask the user to confirm before they change the saved registry, when the MCP client supports form elicitation. One handler serves 2025-era and 2026-07-28 clients (#44).
+- Optional `confirm: boolean` input on `add_doc_source` and `remove_doc_source`. A cancelled prompt makes the change only with `confirm: true`. Decline never makes a change (#44).
+- Kiro Power packaging in the Agent Plugins format: `plugin.json`, `mcp.json`, and three Agent Skills in `skills/` (`docs-lookup`, `manage-sources`, `scoped-fetch`). Each skill description has a "Do not use" clause for near-miss requests (#45).
+- Serves the same `skills/` folder over the MCP Skills extension (`io.modelcontextprotocol/skills`, SEP-2640): `skills/list`, `skills/get`, and `skill://` resources. The npm package now ships `skills/`. If the folder is missing, the server logs a warning and serves only the tools (#45).
+- README "Confirmation prompts" section with a flowchart, and a "Use as a Kiro Power" section (#44, #45).
+
+### Changed
+
+- **Behavior change:** on a client that cannot show a confirmation prompt, `remove_doc_source` removes nothing unless the call passes `confirm: true`. It returns `confirmation_required: true` instead. Before 1.1.0 it removed the source at once (#44).
+- `@modelcontextprotocol/server` and `@modelcontextprotocol/client` 2.2.0 -> 2.4.0, for the Skills extension (#45).
+- The server now also declares the `resources` capability, and `resources/list` returns three `skill://` entries. Tools, the tool order, and tool results do not change (#45).
+
+### Security
+
+- zod 4.6.5 -> 4.6.7 (GHSA-mrhx-c7xc-m3w5). `npm audit --omit=dev` reports 0 vulnerabilities (#45).
+- The confirmation prompts never relax the SSRF guard. A private or reserved `llms.txt` URL is rejected before any prompt, also with `confirm: true` (#44).
+
+### Notes
+
+- Kiro CLI in headless mode (`--no-interactive`) supports elicitation but cancels every prompt. Pass `confirm: true` there, only after the user agrees.
+
 ## [1.0.0] - 2026-09-30
 
 Implements MCP specification 2026-07-28 (#21). Clients on the 2025 protocol
