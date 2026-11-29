@@ -1,6 +1,6 @@
 ---
 name: docs-lookup
-description: Look up current documentation from registered llms.txt sources (Strands, Kiro, AWS Bedrock, Bedrock AgentCore, Well-Architected agentic AI lens, MCP, and any added at runtime). Use when the user asks how an API, SDK, framework or AWS service works and wants a cited, up-to-date answer.
+description: Look up current documentation from registered llms.txt sources (Strands, Kiro, AWS Bedrock, Bedrock AgentCore, Well-Architected agentic AI lens, MCP, and any added at runtime). Use when the user asks how an API, SDK, framework or AWS service works and wants a cited, up-to-date answer. Do not use for questions about the user's own code or repository, for the live state of their AWS account or resources, for the user's local notes or knowledge base, or for a web page outside the registered sources (see scoped-fetch).
 ---
 
 # Docs lookup

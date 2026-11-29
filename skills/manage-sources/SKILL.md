@@ -1,6 +1,6 @@
 ---
 name: manage-sources
-description: Add, refresh or remove llms.txt documentation sources in llmstxt-doc-search. Use when the user wants to search a doc site that is not registered yet, when a source fails to index or looks stale, or when the user asks to drop a source.
+description: Add, refresh or remove llms.txt documentation sources in llmstxt-doc-search. Use when the user wants to search a doc site that is not registered yet, when a source fails to index or looks stale, or when the user asks to drop a source. Do not use for other kinds of sources, such as git remotes, package registries or indexes, data sources, RSS feeds or browser caches, or to just search or read docs that are already registered (use docs-lookup).
 ---
 
 # Manage doc sources

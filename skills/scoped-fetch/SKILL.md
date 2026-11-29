@@ -1,6 +1,6 @@
 ---
 name: scoped-fetch
-description: Explains which URLs fetch_doc can read and what to do with other web pages. Use when fetch_doc rejects a URL, or when the user gives a link that is not from a registered llms.txt documentation source.
+description: Explains which URLs fetch_doc can read and what to do with other web pages. Use when fetch_doc rejects a URL, or when the user gives a link that is not from a registered llms.txt documentation source. Do not use to search the web, or to read a page when a general fetch tool such as fetchv2 fetch is already available (call that tool directly). This skill fetches nothing itself.
 ---
 
 # Scoped fetch
